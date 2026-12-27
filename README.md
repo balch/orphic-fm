@@ -52,12 +52,6 @@ To redeploy after changes:
 cd worker && npx wrangler deploy
 ```
 
-## Updating the Synth
-
-The `synth/` folder contains the Orpheus web synth build. It's deployed to `orphic.fm/synth/` but unlisted (blocked from search engines via `robots.txt`).
-
-To update: replace the files in `synth/`, commit, and push.
-
 ## Local Development
 
 ```bash
