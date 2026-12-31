@@ -1,0 +1,14 @@
+---
+layout: album
+title: "DD"
+description: "Slow bongos and a patient guitar build to a dead stop. One bang, then the whole band jams its way out while Mt. Hood erupts."
+date: 2026-12-31
+album: "D-FAME"
+track: 2
+length: "4:13"
+video_url: "https://orphic-fm-video.orphic-fm.workers.dev/d-fame-assets/DD.mp4"
+poster_url: "/assets/albums/2026-12-31-D-FAME/DDPoster.jpg"
+aspect_ratio: "16/9"
+tags: ["dj", "psych", "strum", "jam"]
+og_image: "/assets/albums/2026-12-31-D-FAME/og-dd.png"
+---
