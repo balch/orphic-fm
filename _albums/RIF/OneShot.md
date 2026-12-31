@@ -11,8 +11,5 @@ video_url: "https://orphic-fm-video.orphic-fm.workers.dev/RIF-assets/OneShot.mp4
 poster_url: "/assets/albums/2026-04-19-RIF/poster.webp"
 aspect_ratio: "814/1080"
 tags: ["human", "pulsar", "dj", "drops"]
-tech_blurb: "Opus 4.7 took a long time to implement the initial drop feature, but all in all, it worked pretty well right off the bat."
-tech_content: |
-  Extremely cool drop sound embellishment synced flawlessly with turntable spin physics provides a fun, musical experience on all platforms.
 og_image: "/assets/albums/2026-04-19-RIF/og-one-shot.png"
 ---

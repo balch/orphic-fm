@@ -4,7 +4,7 @@ Generate 1200x630 OG images for Orphic FM albums and songs.
 
 Composites the album poster art (darkened, cropped to landscape) with:
   - Album or song title
-  - Description text (tech_description for albums, tech_blurb for songs)
+  - Description text (the public description of the album or song)
   - orphic.fm branding
 
 Usage:
@@ -142,8 +142,9 @@ def wrap_text_ellipsis(draw, text, font, max_width, max_lines):
     # Clean up text: remove markdown bold/italic markers and HTML tags
     text = re.sub(r'\*\*(.+?)\*\*', r'\1', text)
     text = re.sub(r'\*(.+?)\*', r'\1', text)
+    text = re.sub(r'~~(.+?)~~', r'\1', text)
     text = re.sub(r'`(.+?)`', r'\1', text)
-    text = re.sub(r'<[^>]+>', '', text)
+    text = re.sub(r'<[^>]+>', ' ', text)
     text = text.replace("\n", " ").strip()
 
     words = text.split()
@@ -251,7 +252,7 @@ def process_albums():
     album_pages = list(ROOT.glob("albums/*.md"))
     for page_path in album_pages:
         fm = parse_frontmatter(page_path)
-        if not fm.get("poster_url") or not fm.get("tech_description"):
+        if not fm.get("poster_url") or not fm.get("description"):
             continue
 
         album_name = fm.get("album") or fm.get("title", "")
@@ -261,7 +262,7 @@ def process_albums():
             print(f"  SKIP (no poster): {page_path.name}")
             continue
 
-        description = fm["tech_description"]
+        description = fm["description"]
         crop_gravity = fm.get("og_crop_gravity", "center")
         slug = album_name.lower().replace(" ", "-")
         output_dir = poster_path.parent
@@ -285,7 +286,7 @@ def process_songs():
     song_files = list(ROOT.glob("_albums/**/*.md"))
     for song_path in song_files:
         fm = parse_frontmatter(song_path)
-        if not fm.get("tech_blurb"):
+        if not fm.get("description"):
             continue
 
         title = fm.get("title", "")
@@ -298,7 +299,7 @@ def process_songs():
             print(f"  SKIP (no poster): {song_path.name}")
             continue
 
-        description = fm["tech_blurb"]
+        description = fm["description"]
         slug = title.lower().replace(" ", "-")
         output_dir = poster_path.parent
         output_path = output_dir / f"og-{slug}.png"

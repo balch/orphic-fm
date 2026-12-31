@@ -10,8 +10,5 @@ video_url: "https://orphic-fm-video.orphic-fm.workers.dev/RIF-assets/AntHill.mp4
 poster_url: "/assets/albums/2026-04-19-RIF/poster.webp"
 aspect_ratio: "706/1080"
 tags: ["human", "pulsar", "dj", "drops", "ants"]
-tech_blurb: "Nice demonstration of using the built-in timer to control the arrangement and auto fade out at the end."
-# tech_content: |
-#   TODO: multi-line technical deep-dive.
 og_image: "/assets/albums/2026-04-19-RIF/og-ant-hill.png"
 ---

@@ -1,6 +1,6 @@
 ---
 name: publish-song
-description: Use when adding a new track/song to an Orphic FM album — covers metadata, assets, video, OG images, and devlog generation
+description: Use when adding a new track/song to an Orphic FM album — covers metadata, assets, video, and OG images
 ---
 
 # Publish Song
@@ -28,9 +28,6 @@ Collect from user (or infer from filename/video):
 | `length` | yes | Extract via `ffprobe` |
 | `tags` | yes | Array of content tags |
 | `video_url` | yes | Cloudflare Workers URL (see step 3) |
-| `tech_blurb` | no | One-line technical summary (triggers devlog page) |
-| `tech_content` | no | Multi-line technical deep-dive |
-| `tech_url` | no | Link to related commit/code — public repos only (orphic-fm-app is private, omit) |
 | `featuredSong` | no | Boolean — highlights in gallery |
 | `poster_url` | no | Falls back to album poster if omitted |
 | `og_crop_gravity` | no | "top", "center", or "bottom" for OG image cropping |
@@ -75,23 +72,7 @@ gh release view {ALBUM}-assets --json assets --jq '.assets[].name'
 The video URL becomes:
 `https://orphic-fm-video.orphic-fm.workers.dev/{ALBUM}-assets/{TrackName}.mp4`
 
-### 4. Find Related Commit for Devlog
-
-Search the orphic-fm-app repo for the commit that introduced the track's feature:
-
-```bash
-cd /Users/balch/Source/orphic-fm-app
-git log --all --oneline --grep="TrackName" -i
-```
-
-If no direct match, search broader terms (e.g., the DSP feature name). Get the commit details:
-```bash
-git show HASH --format="%H%n%s%n%n%b" --stat
-```
-
-Read the relevant source file (e.g., a Vibe class) to understand the DSP/technical details for writing `tech_blurb` and `tech_content`. The orphic-fm-app repo is private: do not add `tech_url` or link to its commits/files. Refer to commits by short hash in backticks and files by name, unlinked.
-
-### 5. Create Track Markdown File
+### 4. Create Track Markdown File
 
 Location: `_albums/{ALBUM}/{TrackName}.md`
 
@@ -111,29 +92,18 @@ video_url: "https://orphic-fm-video.orphic-fm.workers.dev/{album}-assets/{TrackN
 poster_url: "/assets/albums/{date}-{album}/{TrackName}Poster.png"
 og_image: "/assets/albums/{date}-{album}/og-kebab-case-name.png"
 tags: ["tag1", "tag2"]
-tech_blurb: "One-line technical summary"
-tech_content: |
-  Multi-line technical description...
 ---
 ```
 
-### 6. Generate OG Image
+### 5. Generate OG Image
 
 ```bash
 python3 _tools/generate-og-images.py
 ```
 
-Requires: `poster_url` and `tech_blurb` to be set in frontmatter. Generates `og-{slug}.png` in the album assets folder and updates the markdown frontmatter.
+Requires: `poster_url` and `description` to be set in frontmatter. Generates `og-{slug}.png` in the album assets folder and updates the markdown frontmatter.
 
-### 7. Generate Devlog Pages
-
-```bash
-ruby _tools/generate-devlog-pages.rb
-```
-
-Auto-creates redirect pages for tracks with `tech_blurb` set.
-
-### 8. Local Preview
+### 6. Local Preview
 
 ```bash
 bundle exec jekyll serve
@@ -144,9 +114,8 @@ Verify:
 - Track appears in album collection page
 - Video plays (if uploaded to Cloudflare)
 - OG image looks correct
-- Devlog redirect works (if tech_blurb set)
 
-### 9. Commit and Deploy
+### 7. Commit and Deploy
 
 Push to `main` — GitHub Actions handles build and deploy automatically.
 
@@ -170,6 +139,5 @@ Check existing tracks for whether this album uses portrait video — if all trac
 
 ## Common Mistakes
 
-- Forgetting to set `tech_blurb` — OG image generation and devlog pages both depend on it
 - Wrong track number — check existing tracks with `grep "^track:" _albums/{ALBUM}/*.md`
 - Missing poster for OG generation — the `generate-og-images.py` script skips tracks without `poster_url`

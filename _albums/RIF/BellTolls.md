@@ -10,8 +10,5 @@ video_url: "https://orphic-fm-video.orphic-fm.workers.dev/RIF-assets/BellTolls.m
 poster_url: "/assets/albums/2026-04-19-RIF/poster.webp"
 aspect_ratio: "720/1080"
 tags: ["human", "pulsar", "dj", "drops"]
-tech_blurb: "Featuring generative music for the Pulsar and new song arrangement mechanics."
-tech_content: |
-  Comprehensive song arrangement structure defined in PulsarVibe.kt. This track also highlights the power of the four knobs — Energy, Complexity, Mood, and Space — for shaping unique, compelling sounds from the Pulsar engine.
 og_image: "/assets/albums/2026-04-19-RIF/og-bell-tolls.png"
 ---

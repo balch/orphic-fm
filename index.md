@@ -73,7 +73,7 @@ title: Home
         </div>
       {% endif %}
 
-      <!-- Equal-weight links: Album + Dev Log -->
+      <!-- Album link -->
       {% if latest_album.album %}
         <div class="featured-links">
           <a class="featured-link" href="{{ latest_album_url | relative_url }}">
@@ -81,13 +81,6 @@ title: Home
               <circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>
             </svg>
             {{ latest_album.album }}
-          </a>
-          {% assign featured_slug = latest_album.title | slugify %}
-          <a class="featured-link devlog-link-btn" href="{{ '/devlog/' | append: featured_slug | append: '/' | relative_url }}">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-            </svg>
-            Dev Log
           </a>
         </div>
       {% endif %}
@@ -143,13 +136,6 @@ title: Home
               <p class="album-card-desc">{{ album_page.description | markdownify | strip_html | truncate: 100 }}</p>
             {% endif %}
             <span class="album-card-meta">{{ album_tracks_list.size }} tracks</span>
-            {% assign album_tech_tracks = album_tracks_list | where_exp: "t", "t.tech_blurb" %}
-            {% if album_tech_tracks.size > 0 %}
-              <span class="tech-indicator-badge">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                Dev log
-              </span>
-            {% endif %}
           </div>
         </a>
       {% endfor %}
@@ -700,16 +686,5 @@ title: Home
     .featured-body-text { font-size: 1rem; }
     .featured-links { justify-content: center; }
     .album-tags-list { justify-content: center; }
-  }
-
-  /* Album card dev log badge */
-  .tech-indicator-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    font-size: 0.7rem;
-    color: var(--accent-primary, #8b5cf6);
-    opacity: 0.6;
-    margin-top: 0.5rem;
   }
 </style>

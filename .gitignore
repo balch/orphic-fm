@@ -9,4 +9,3 @@ node_modules/
 .superpowers/
 .playwright-mcp/
 *.mp4
-devlog/*/
