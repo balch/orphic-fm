@@ -18,6 +18,11 @@ exclude:
   - docs/
   - vendor/
 
+# Orphic DJ store pages (home page buttons and footer)
+stores:
+  app_store: https://apps.apple.com/app/orphic-dj-play-it-live/id6797065984
+  google_play: https://play.google.com/store/apps/details?id=org.balch.djapp
+
 social:
   github: balch
   linkedin: balch

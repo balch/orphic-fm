@@ -8,6 +8,13 @@ title: Home
     <h1 class="hero-title">Orphic FM</h1>
     <p class="hero-subtitle">{{ site.description }}</p>
     <p class="hero-note">These apps, music and visualizations have always been in my head. Now, with AI, I can finally express myself in new and satisfying ways.</p>
+    <div class="hero-stores">
+      <p class="hero-stores-label">Play along with the Orphic DJ app</p>
+      <div class="hero-stores-links">
+        <a class="featured-link" href="{{ site.stores.app_store }}" aria-label="Get Orphic DJ on the App Store">App Store</a>
+        <a class="featured-link" href="{{ site.stores.google_play }}" aria-label="Get Orphic DJ on Google Play">Google Play</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -252,6 +259,21 @@ title: Home
     line-height: 1.7;
     opacity: 0.75;
     color: var(--text-secondary);
+  }
+
+  .hero-stores {
+    margin-top: 2.5rem;
+  }
+  .hero-stores-label {
+    margin: 0 0 1rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+  }
+  .hero-stores-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
   }
 
   /* ── Featured Hero ── */
