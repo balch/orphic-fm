@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "Daisy 9000"
-description: "First track recorded on the Orphic-FM Synth. This manual composition was inspired by HAL 9000 as means to show AI how to express itself through music."
+description: "The first track recorded on Orphic-FM, inspired by HAL 9000."
 date: 2026-01-11
 album: "Bootstrap"
 track: 2

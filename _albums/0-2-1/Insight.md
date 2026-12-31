@@ -9,5 +9,5 @@ length: "4:48"
 video_url: "https://orphic-fm-video.orphic-fm.workers.dev/0-2-1-assets/Insight.mp4"
 poster_url: "/assets/albums/2026-03-20-0-2-1/poster.webp"
 og_image: "/assets/albums/2026-03-20-0-2-1/og-insight.png"
-tags: ["human", "bass", "portamento", "bugs"]
+tags: ["human", "bass", "portamento"]
 ---

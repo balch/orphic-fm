@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "Handwavey"
-description: "MediaPipe + ML + ASL = Maestro Mode. In this master-POS, Orpheus is accompanied by the Ant-Band and conducted for the first time using the new ASL Maestro Feature. This song is sponsored by the Terro."
+description: "Orpheus and the Ant-Band, conducted by hand. Sponsored by the Terro."
 date: 2026-02-22
 album: "Crossing the Chasm"
 track: 3

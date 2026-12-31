@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "AGP 9.0"
-description: "@Preview: Celebration song for the Gradle Plugin migration"
+description: "A celebration song with organ, drums and cowbell."
 date: 2026-01-24
 album: "Bootstrap"
 track: 3

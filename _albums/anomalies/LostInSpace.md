@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "Lost in Space"
-description: "I've used the term Anomaly for a long time to describe issues I see in apps.<br>This one inspired my next set of features."
+description: "The music drifts out into the void, then finds its way back."
 date: 2026-07-18
 album: "Anomalies"
 track: 1

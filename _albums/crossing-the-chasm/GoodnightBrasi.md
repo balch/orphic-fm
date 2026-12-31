@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "Goodnight Brasi"
-description: "This song features 4 new oscillators and a new Bender toy on Desktop. Orpheus sleeps above the fishes."
+description: "Bending strings while Orpheus sleeps above the fishes."
 date: 2026-02-26
 album: "Crossing the Chasm"
 track: 4

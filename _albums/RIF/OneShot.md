@@ -1,7 +1,7 @@
 ---
 layout: album
 title: "One Shot"
-description: "Coachella-inspired DJ Drop features implemented in a day by 4.7."
+description: "A Coachella-inspired jam built around the drop."
 date: 2026-04-19
 album: "RIF"
 featuredSong: true

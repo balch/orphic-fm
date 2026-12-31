@@ -7,6 +7,7 @@ title: Home
   <div class="hero-content">
     <h1 class="hero-title">Orphic FM</h1>
     <p class="hero-subtitle">{{ site.description }}</p>
+    <p class="hero-note">These apps, music and visualizations have always been in my head. Now, with AI, I can finally express myself in new and satisfying ways.</p>
   </div>
 </section>
 
@@ -229,6 +230,7 @@ title: Home
   }
   
   .hero-subtitle {
+    text-wrap: balance;
     font-size: clamp(1rem, 1.5vw, 1.2rem);
     opacity: 0.75;
     font-weight: 400;
@@ -241,6 +243,17 @@ title: Home
     color: var(--text-secondary);
   }
   
+  .hero-note {
+    text-wrap: balance;
+    max-width: 620px;
+    margin: 1.5rem auto 0;
+    font-size: clamp(0.95rem, 1.3vw, 1.05rem);
+    font-style: italic;
+    line-height: 1.7;
+    opacity: 0.75;
+    color: var(--text-secondary);
+  }
+
   /* ── Featured Hero ── */
   .featured-hero {
     position: relative;
